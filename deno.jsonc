@@ -9,7 +9,7 @@
     "./jsx": "./jsx/module.ts",
     "./jsx-runtime": "./jsx/module.ts",
     "./jsx/jsx-runtime": "./jsx/module.ts",
-    "./jsx/projection": "./jsx/projection/module.ts",
+    "./jsx/transform": "./jsx/transform/module.ts",
     "./jsx/token": "./jsx/token/module.ts",
     // "./server": "./server/module.ts",
     // "./server/response": "./server/response/module.ts",

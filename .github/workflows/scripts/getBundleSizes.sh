@@ -10,11 +10,11 @@ printf '%8s B  %s\n' "$core" "internal/module.ts"
 entrypoints=(
   jsx/module.ts
   jsx/token/module.ts
-  jsx/projection/module.ts
+  jsx/transform/module.ts
   selector/module.ts
   document/module.ts
   document/store/module.ts
-  all.module.ts
+  core.module.ts
 )
 
 for m in "${entrypoints[@]}"; do

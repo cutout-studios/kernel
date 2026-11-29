@@ -1,3 +1,5 @@
+/// <reference lib="dom" />
+
 import type { XOSelector } from "@cutout/kernel/selector";
 
 // TBD
@@ -6,6 +8,8 @@ type Options = unknown;
 
 // TODO
 export const create = (
-  rules: Map<XOSelector, StyleObject>,
-  options?: Options,
-): CSSStyleSheet => {};
+  _rules: Map<XOSelector, StyleObject>,
+  _options?: Options,
+): CSSStyleSheet => {
+  return new CSSStyleSheet();
+};

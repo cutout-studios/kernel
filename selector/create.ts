@@ -6,6 +6,7 @@ import {
   type XOStringToken,
 } from "@cutout/kernel/jsx/token";
 import {
+throwError,
   unionGuardFactory,
   XO_DATA_MALFORMED_ERROR_CODE,
   XO_OPERATION_UNSUPPORTED_ERROR_CODE,
@@ -26,7 +27,7 @@ import type { AttributeSelector, Selector } from "./types.ts";
  */
 export const create = (query: string): Selector[] => {
   if (/[:@]/.test(query)) {
-    throw new XOError(XO_OPERATION_UNSUPPORTED_ERROR_CODE);
+    throwError(XO_OPERATION_UNSUPPORTED_ERROR_CODE);
   }
 
   const listRegex = /([^,]+)(?:,|$)/g;

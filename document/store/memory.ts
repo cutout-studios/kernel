@@ -1,4 +1,4 @@
-import { XO_NULL_TOKEN } from "@cutout/kernel/jsx/token";
+import { XO_NULL_TOKEN, type XONullToken } from "@cutout/kernel/jsx/token";
 import type { Store, StorePath, StoreSegment } from "./types.ts";
 
 type SerializedPathTrie = Map<string, SerializedPathTrie>;
@@ -6,7 +6,7 @@ type SerializedPathTrie = Map<string, SerializedPathTrie>;
 export const createMemoryStore = (paths: StorePath[] = []): Store => {
   const cache = new Map(),
     trie = new Map(),
-    add = (path: StorePath) => {
+    write = (path: StorePath) => {
       cache.clear();
 
       let pointer = trie;
@@ -20,40 +20,39 @@ export const createMemoryStore = (paths: StorePath[] = []): Store => {
         pointer = pointer.get(segmentString) as SerializedPathTrie;
       }
 
-      return [XO_NULL_TOKEN, null];
-    },
-    list = (prefix: StorePath) => {
-      const cacheKey = JSON.stringify(prefix);
-
-      if (cache.has(cacheKey)) return cache.get(cacheKey);
-
-      const scanRoot = _resolvePath(prefix, trie);
-
-      if (!scanRoot) return;
-
-      const result = _flatten(scanRoot).reverse();
-
-      cache.set(cacheKey, result);
-
-      return (function* () {
-        for (const path of result) yield path;
-      })();
+      return [XO_NULL_TOKEN, null] as XONullToken;
     };
 
-  for (const path of paths) add(path);
+  for (const path of paths) write(path);
 
-  return [add, list];
+  return [(prefix: StorePath) => {
+    const cacheKey = JSON.stringify(prefix);
+
+    if (cache.has(cacheKey)) return cache.get(cacheKey);
+
+    const scanRoot = _resolvePath(prefix, trie);
+
+    if (!scanRoot) return;
+
+    const result = _flatten(scanRoot).reverse();
+
+    cache.set(cacheKey, result);
+
+    return (function* () {
+      for (const path of result) yield path;
+    })();
+  }, write];
 };
 
 function _resolvePath(
   path: StorePath,
-  root: Map,
+  root: SerializedPathTrie,
 ): SerializedPathTrie | undefined {
   if (path.length === 0) return root;
 
-  let pointer: SerializedPathTrie | undefined = root;
+  let pointer: SerializedPathTrie = root;
   for (const segment of path) {
-    pointer = pointer.get(JSON.stringify(segment));
+    pointer = pointer.get(JSON.stringify(segment))!;
 
     if (pointer === undefined) return;
   }

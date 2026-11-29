@@ -3,8 +3,6 @@
 /** @jsxImportSource @cutout/kernel */
 
 import type { XOJSX } from "@cutout/kernel/jsx";
-import type { XOProjection } from "@cutout/kernel/jsx/projection";
-
 import {
   XO_ARRAY_TOKEN,
   XO_ATTRIBUTE_TOKEN,
@@ -21,6 +19,8 @@ import {
   XO_SYMBOL_TOKEN,
   XO_UNDEFINED_TOKEN,
 } from "@cutout/kernel/jsx/token";
+
+import type { XOJSXTransform } from "@cutout/kernel/jsx/transform";
 import type { Element } from "./types.ts";
 
 export const create = (
@@ -184,7 +184,8 @@ const _getBestSelector = (element: HTMLElement, index?: number) => {
   return tag;
 };
 
-const _domTransform: XOProjection<HTMLCollection, {
+// TODO: inline to class?
+const _domTransform: XOJSXTransform<HTMLCollection, {
   event?: AddEventListenerOptions;
 }> = (
   [, generator],

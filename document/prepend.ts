@@ -133,16 +133,16 @@ const _incrementMapKey = <T>(map: Map<T, number>, key: T) =>
   map.set(key, map.getOrInsert(key, 0) + 1);
 
 const _storeElementTag = (
-  [add]: XOStore,
+  [, write]: XOStore,
   elementID: XOIdentifierToken,
   elementTag: XOElementToken,
 ) => {
-  add([ELEMENT_STORE_PREFIX, elementID, ELEMENT_STORE_PREFIX__TAGS, elementTag]);
-  add([ELEMENT_STORE_PREFIX__TAGS, elementTag, elementID]);
+  write([ELEMENT_STORE_PREFIX, elementID, ELEMENT_STORE_PREFIX__TAGS, elementTag]);
+  write([ELEMENT_STORE_PREFIX__TAGS, elementTag, elementID]);
 };
 
 const _storeElementAttribute = (
-  [add]: XOStore,
+  [, write]: XOStore,
   elementID: XOIdentifierToken,
   attributeKey: XOAttributeToken,
   attributeValue: XOOutputToken,
@@ -152,7 +152,7 @@ const _storeElementAttribute = (
     throwError(XO_OPERATION_UNSUPPORTED_ERROR_CODE);
   }
 
-  add([
+  write([
     ELEMENT_STORE_PREFIX,
     elementID,
     ELEMENT_STORE_PREFIX__ATTRIBUTES,
@@ -176,7 +176,7 @@ const _storeElementAttribute = (
   }
 
   for (const string of reverseLookupStrings) {
-    add([
+    write([
       ELEMENT_STORE_PREFIX__ATTRIBUTES,
       attributeKey,
       tokenizeValue(string),
@@ -186,13 +186,13 @@ const _storeElementAttribute = (
 };
 
 const _storeElementChild = (
-  [add]: XOStore,
+  [, write]: XOStore,
   elementID: XOIdentifierToken,
   child: XOIdentifierToken | XOPrimitiveToken,
   position: XONumberToken,
 ) => {
   if (child[XO_TOKEN_TYPE_INDEX] === XO_IDENTIFIER_TOKEN) {
-    add([
+    write([
       ELEMENT_STORE_PREFIX,
       child,
       ELEMENT_STORE_PREFIX__PARENT,
@@ -201,7 +201,7 @@ const _storeElementChild = (
     ]);
   }
 
-  add([
+  write([
     ELEMENT_STORE_PREFIX,
     elementID,
     ELEMENT_STORE_PREFIX__CHILDREN,

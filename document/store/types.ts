@@ -25,17 +25,17 @@ export type StoreSegment =
  * to provide persistence to an XOStore.
  */
 export type Store = [
-  /**
-   * Appends a new path to the backend.
-   * @param path The path to append.
-   */
-  (path: StorePath) => XOPromiseToken | XONullToken,
-
-  /**
+    /**
    * Lists the subtree located at the path prefix.
    * @param prefix Path to the parent node.
    */
   (
     prefix: StorePath,
   ) => Generator<StorePath | XOPromiseToken> | undefined,
+
+  /**
+   * Appends a new path to the backend.
+   * @param path The path to append.
+   */
+  (path: StorePath) => XOPromiseToken | XONullToken,
 ];

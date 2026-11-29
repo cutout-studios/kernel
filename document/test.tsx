@@ -1,6 +1,6 @@
 /** @jsxImportSource @cutout/kernel */
 
-import { rawText } from "@cutout/kernel/jsx/projection";
+import { rawText } from "@cutout/kernel/jsx/transform";
 import { createSelector } from "@cutout/kernel/selector";
 import { assertSnapshot } from "@std/testing/snapshot";
 
@@ -11,7 +11,7 @@ import { query } from "./query.ts";
 const TEST_MODULE = "document";
 
 Deno.test(TEST_MODULE, async (test) => {
-  const document = create(), selector = createSelector("user#1");
+  const document = create(), [selector] = createSelector("user#1");
 
   prepend(
     document,
@@ -40,7 +40,7 @@ Deno.test(TEST_MODULE, async (test) => {
 
 Deno.test(`${TEST_MODULE} — multiple children`, async (test) => {
   const document = create();
-  const selector = createSelector("user#1");
+  const [selector] = createSelector("user#1");
 
   prepend(
     document,
@@ -55,7 +55,7 @@ Deno.test(`${TEST_MODULE} — multiple children`, async (test) => {
 
 Deno.test(`${TEST_MODULE} — deep nesting`, async (test) => {
   const document = create();
-  const selector = createSelector("org#1");
+  const [selector] = createSelector("org#1");
 
   prepend(
     document,
@@ -73,9 +73,9 @@ Deno.test(`${TEST_MODULE} — deep nesting`, async (test) => {
 
 Deno.test(`${TEST_MODULE} — class selector`, async (test) => {
   const document = create();
-  const employees = createSelector(".employee");
-  const admins = createSelector(".admin");
-  const employeeAdmins = createSelector(".employee.admin");
+  const [employees] = createSelector(".employee");
+  const [admins] = createSelector(".admin");
+  const [employeeAdmins] = createSelector(".employee.admin");
 
   prepend(
     document,
@@ -94,23 +94,23 @@ Deno.test(`${TEST_MODULE} — class selector`, async (test) => {
 
   await assertSnapshot(
     test,
-    query(document, employees).map((jsx) => rawText(jsx)),
+    rawText(query(document, employees))
   );
 
   await assertSnapshot(
     test,
-    query(document, admins).map((jsx) => rawText(jsx)),
+    rawText(query(document, admins))
   );
 
   await assertSnapshot(
     test,
-    query(document, employeeAdmins).map((jsx) => rawText(jsx)),
+    rawText(query(document, employeeAdmins))
   );
 });
 
 Deno.test(`${TEST_MODULE} — HTML`, async (test) => {
   const document = create();
-  const headerSelector = createSelector("header");
+  const [headerSelector] = createSelector("header");
 
   prepend(
     document,

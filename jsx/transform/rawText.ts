@@ -16,7 +16,7 @@ import {
   XO_UNDEFINED_TOKEN,
 } from "@cutout/kernel/jsx/token";
 
-import type { Projection } from "./types.ts";
+import type { Transform } from "./types.ts";
 
 /**
  * A spartan projection that attempts to provide an as-close-to-the-source as possible text representation of the provided JSX.
@@ -32,7 +32,7 @@ import type { Projection } from "./types.ts";
  * rawText(<div></div>); // => "<div></div>"
  * ```
  */
-export const rawText: Projection<string> = (jsx): string => {
+export const rawText: Transform<string> = (jsx): string => {
   const state: _FormatState = {
     result: "",
     context: {

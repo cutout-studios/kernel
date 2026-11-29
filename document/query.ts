@@ -36,7 +36,7 @@ export const query = (
   document: Document,
   [tag, attributes]: XOSelector,
 ): XOJSX => {
-  const { store: [store] } = document, [, list] = store;
+  const { store: [store] } = document, [read] = store;
 
   return [
     XO_GENERATOR_TOKEN,
@@ -52,7 +52,7 @@ export const query = (
           const attributeSet = new Set<string>();
           const prefix = value ? [key, value] : [key];
           for (
-            const path of list([ELEMENT_STORE_PREFIX__ATTRIBUTES, ...prefix]) ??
+            const path of read([ELEMENT_STORE_PREFIX__ATTRIBUTES, ...prefix]) ??
               []
           ) {
             if (isPromiseToken(path)) {
@@ -71,7 +71,7 @@ export const query = (
       if (tag) {
         const tagSet = new Set<string>();
         for (
-          const path of list([ELEMENT_STORE_PREFIX__TAGS, tag]) ?? []
+          const path of read([ELEMENT_STORE_PREFIX__TAGS, tag]) ?? []
         ) {
           if (isPromiseToken(path)) {
             throwError(XO_OPERATION_UNSUPPORTED_ERROR_CODE);
@@ -93,7 +93,7 @@ export const query = (
 };
 
 const _retrieveElement = (
-  [, list]: XOStore,
+  [read]: XOStore,
   elementID: XOIdentifierToken,
 ): XOJSX => [
   XO_GENERATOR_TOKEN,
@@ -111,24 +111,24 @@ const _retrieveElement = (
         continue;
       }
 
-      const listResults = list([
+      const results = read([
         ELEMENT_STORE_PREFIX,
         currentToken as XOIdentifierToken,
       ]);
 
-      if (!listResults) continue;
+      if (!results) continue;
 
       const elementAttributes: XOOutputToken[] = [],
         elementChildren: [XOOutputToken, boolean][] = [];
 
       let currentElementTag: string;
-      for (const listResult of listResults) {
-        if (isPromiseToken(listResult)) {
+      for (const result of results) {
+        if (isPromiseToken(result)) {
           throwError(XO_OPERATION_UNSUPPORTED_ERROR_CODE);
         }
 
         const [[, resultType], keyToken, valueToken] =
-          listResult as XOStorePath;
+          result as XOStorePath;
 
         switch (resultType) {
           case ELEMENT_STORE_LABEL__TAGS: {

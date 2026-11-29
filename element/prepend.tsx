@@ -7,11 +7,13 @@ import {
 } from "@cutout/kernel/document";
 import type { XOJSX } from "@cutout/kernel/jsx";
 
-export const prepend = <T extends XOJSX | XODocument>(
-  target: T,
+export function prepend(target: XOJSX, value: XOJSX): XOJSX;
+export function prepend(target: XODocument, value: XOJSX): XODocument;
+export function prepend(
+  target: XOJSX | XODocument,
   value: XOJSX,
-): T => {
+): XOJSX | XODocument {
   if (isDocument(target)) return prependDocument(target, value);
 
   return <>{value}{target}</>;
-};
+}
