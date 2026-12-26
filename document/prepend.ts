@@ -33,10 +33,10 @@ import {
   XO_OPERATION_UNSUPPORTED_ERROR_CODE,
 } from "@internal";
 import {
+  ELEMENT_STORE_PREFIX,
   ELEMENT_STORE_PREFIX__ATTRIBUTES,
   ELEMENT_STORE_PREFIX__CHILDREN,
   ELEMENT_STORE_PREFIX__PARENT,
-  ELEMENT_STORE_PREFIX,
   ELEMENT_STORE_PREFIX__TAGS,
   ROOT_ELEMENT_TOKEN,
 } from "./constants.ts";
@@ -126,6 +126,8 @@ export const prepend = (
     }
   }
 
+  // TODO: notify subscribers
+
   return document;
 };
 
@@ -137,7 +139,12 @@ const _storeElementTag = (
   elementID: XOIdentifierToken,
   elementTag: XOElementToken,
 ) => {
-  write([ELEMENT_STORE_PREFIX, elementID, ELEMENT_STORE_PREFIX__TAGS, elementTag]);
+  write([
+    ELEMENT_STORE_PREFIX,
+    elementID,
+    ELEMENT_STORE_PREFIX__TAGS,
+    elementTag,
+  ]);
   write([ELEMENT_STORE_PREFIX__TAGS, elementTag, elementID]);
 };
 

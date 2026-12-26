@@ -94,17 +94,17 @@ Deno.test(`${TEST_MODULE} — class selector`, async (test) => {
 
   await assertSnapshot(
     test,
-    rawText(query(document, employees))
+    rawText(query(document, employees)),
   );
 
   await assertSnapshot(
     test,
-    rawText(query(document, admins))
+    rawText(query(document, admins)),
   );
 
   await assertSnapshot(
     test,
-    rawText(query(document, employeeAdmins))
+    rawText(query(document, employeeAdmins)),
   );
 });
 

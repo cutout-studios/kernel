@@ -25,7 +25,7 @@ export type StoreSegment =
  * to provide persistence to an XOStore.
  */
 export type Store = [
-    /**
+  /**
    * Lists the subtree located at the path prefix.
    * @param prefix Path to the parent node.
    */

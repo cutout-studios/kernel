@@ -127,8 +127,7 @@ const _retrieveElement = (
           throwError(XO_OPERATION_UNSUPPORTED_ERROR_CODE);
         }
 
-        const [[, resultType], keyToken, valueToken] =
-          result as XOStorePath;
+        const [[, resultType], keyToken, valueToken] = result as XOStorePath;
 
         switch (resultType) {
           case ELEMENT_STORE_LABEL__TAGS: {

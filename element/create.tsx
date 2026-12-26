@@ -2,6 +2,10 @@
 
 /** @jsxImportSource @cutout/kernel */
 
+// import {
+//   subscribeDocument,
+//   unsubscribeDocument,
+// } from "@cutout/kernel/document";
 import type { XOJSX } from "@cutout/kernel/jsx";
 import {
   XO_ARRAY_TOKEN,
@@ -19,16 +23,18 @@ import {
   XO_SYMBOL_TOKEN,
   XO_UNDEFINED_TOKEN,
 } from "@cutout/kernel/jsx/token";
-
 import type { XOJSXTransform } from "@cutout/kernel/jsx/transform";
-import type { Element } from "./types.ts";
+
+import type { Element, Options } from "./types.ts";
 
 export const create = (
   render: (attributes: Record<string, unknown>) => XOJSX,
+  { tagName, document: documents = [] }: Options = {},
 ): Element<Record<string, unknown>> => {
-  const name = `xo-${
-    crypto.subtle.digest("SHA-1", new TextEncoder().encode(render.toString()))
-  }`;
+  const name = tagName ??
+    `xo-${
+      crypto.subtle.digest("SHA-1", new TextEncoder().encode(render.toString()))
+    }`;
 
   customElements.define(
     name,
@@ -42,10 +48,20 @@ export const create = (
           attributeOldValue: true,
         });
 
+        // TODO
+        // for (const document of documents) {
+        //   subscribeDocument(document, this.#render);
+        // }
+
         this.#render();
       }
 
       disconnectedCallback() {
+        // TODO
+        // for (const document of documents) {
+        //   unsubscribeDocument(document, this.#render);
+        // }
+
         this.#observer.disconnect();
         this.#controller.abort();
       }

@@ -4,7 +4,10 @@ import {
   type XODocument,
 } from "@cutout/kernel/document";
 import type { XOJSX } from "@cutout/kernel/jsx";
-import { XO_GENERATOR_TOKEN, XO_TOKEN_VALUE_INDEX } from "@cutout/kernel/jsx/token";
+import {
+  XO_GENERATOR_TOKEN,
+  XO_TOKEN_VALUE_INDEX,
+} from "@cutout/kernel/jsx/token";
 import type { XOSelector } from "@cutout/kernel/selector";
 
 export const query = (

@@ -1,3 +1,4 @@
+import type { XODocument } from "@cutout/kernel/document";
 import type { XOJSX } from "@cutout/kernel/jsx";
 
 /**
@@ -16,3 +17,8 @@ import type { XOJSX } from "@cutout/kernel/jsx";
 export type Element<A = Record<string, unknown>> = (
   attributes: A,
 ) => XOJSX;
+
+export type Options = {
+  tagName?: string;
+  document?: XODocument[];
+};

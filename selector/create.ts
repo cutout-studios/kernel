@@ -6,7 +6,7 @@ import {
   type XOStringToken,
 } from "@cutout/kernel/jsx/token";
 import {
-throwError,
+  throwError,
   unionGuardFactory,
   XO_DATA_MALFORMED_ERROR_CODE,
   XO_OPERATION_UNSUPPORTED_ERROR_CODE,

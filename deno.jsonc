@@ -2,10 +2,11 @@
   "name": "@cutout/kernel",
   "version": "0.0.1",
   "exports": {
+    ".": "./module.ts",
     "./document": "./document/module.ts",
     "./document/store": "./document/store/module.ts",
     "./element": "./element/module.ts",
-    "./element/stylesheet": "./element/stylesheet/module.ts",
+    // "./element/stylesheet": "./element/stylesheet/module.ts",
     "./jsx": "./jsx/module.ts",
     "./jsx-runtime": "./jsx/module.ts",
     "./jsx/jsx-runtime": "./jsx/module.ts",
