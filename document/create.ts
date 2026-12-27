@@ -6,7 +6,16 @@ import { prepend } from "./prepend.ts";
 import { createMemoryStore } from "./store/memory.ts";
 import type { Document, Options } from "./types.ts";
 
+/**
+ * TODO
+ * @param _options 
+ */
 export function create(_options?: Options): Document;
+/**
+ * TODO
+ * @param _initial 
+ * @param _options 
+ */
 export function create(_initial: XOJSX, _options?: Options): Document;
 export function create(
   _initial?: XOJSX | Options,

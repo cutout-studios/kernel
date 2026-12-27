@@ -43,6 +43,12 @@ import {
 import { createIdentifierTokenFactory } from "./identifier.ts";
 import type { Document } from "./types.ts";
 
+/**
+ * TBD
+ * @param document 
+ * @param value 
+ * @returns {Document}
+ */
 export const prepend = (
   document: Document,
   value: XOJSX,

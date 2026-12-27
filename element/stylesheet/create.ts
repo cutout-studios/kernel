@@ -2,6 +2,11 @@
 
 import type { XOSelector } from "@cutout/kernel/selector";
 
+/**
+ * TODO
+ * @param rules 
+ * @returns {CSSStyleSheet}
+ */
 export function create(
   // TODO (#108): Exhaustive CSS ruleset types
   ...rules: [string | XOSelector[], Record<string, string | number>][]

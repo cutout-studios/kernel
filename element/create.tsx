@@ -34,6 +34,12 @@ type InteractionState = [
   scroll?: [left: number, top: number],
 ];
 
+/**
+ * TODO
+ * @param render 
+ * @param {Options} options
+ * @returns 
+ */
 export const create = (
   render: (attributes: Record<string, unknown>) => XOJSX,
   { tagName: _tagName, document: documents = [], stylesheet = [] }: Options =

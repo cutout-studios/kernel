@@ -32,6 +32,12 @@ import type { Document } from "./types.ts";
 
 // NOTE: temp naive implementation
 // ISSUE(#100): properly resolve CSS combinators and attribute comparators
+/**
+ * TBD
+ * @param {Document} document 
+ * @param {XOSelector[]} selector 
+ * @returns {XOJSX}
+ */
 export const query = (
   document: Document,
   [[tag, attributes]]: XOSelector[],
