@@ -46,7 +46,7 @@ export const create = (
           attributeOldValue: true,
         });
 
-        // TODO (#): subscribe to document selector
+        // TODO (#109): subscribe to document selector
         for (const { channel } of documents) {
           channel.addEventListener("message", () => this.#render(), {
             signal: this.#controller.signal,
