@@ -1,22 +1,17 @@
 export const snapshot = {};
 
-snapshot[`document 1`] = `'<username<user"1"<username<user id="2"></user><username<user id="2"></user>Janet'`;
+snapshot[`document 1`] = `'<user id="1"><username>Bob</username></user>'`;
 
-snapshot[`document 2`] = `'<username<user id="1"></user><username<user"1"<username<user id="2"></user><username<user id="2"></user>Janet'`;
+snapshot[`document 2`] = `'<user id="1"><username>Bobby</username></user>'`;
 
-snapshot[`document — multiple children 1`] = `'<username<user id="1"><email></email>bob@example.com<role></role>admin</user>'`;
+snapshot[`document — multiple children 1`] = `'<user id="1"><username>Bob</username><email>bob@example.com</email><role>admin</role></user>'`;
 
-snapshot[`document — deep nesting 1`] = `'<name<member<team<org id="1"></org>'`;
+snapshot[`document — deep nesting 1`] = `'<org id="1"><team><member><name>Bob</name></member></team></org>'`;
 
-snapshot[`document — class selector 1`] = `'<username<user class="admin employee"></user><username<user"employee"<username<user class="admin employee"></user><username<user class="admin employee"></user>Janet<username<user class="admin"></user><username<user class="admin"></user>Ross'`;
+snapshot[`document — class selector 1`] = `'<user class="employee"><username>Bob</username></user><user class="admin employee"><username>Janet</username></user>'`;
 
-snapshot[`document — class selector 2`] = `'<username<user class="admin"></user><username<user class="admin employee"></user>'`;
+snapshot[`document — class selector 2`] = `'<user class="admin employee"><username>Janet</username></user><user class="admin"><username>Ross</username></user>'`;
 
-snapshot[`document — class selector 3`] = `'<username<user class="admin employee"></user>'`;
+snapshot[`document — class selector 3`] = `'<user class="admin employee"><username>Janet</username></user>'`;
 
-snapshot[`document — HTML 1`] = `
-[
-  1,
-  [GeneratorFunction (anonymous)],
-]
-`;
+snapshot[`document — HTML 1`] = `'<header>Hello <i>World</i>!</header>'`;

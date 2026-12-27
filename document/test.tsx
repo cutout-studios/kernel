@@ -128,5 +128,5 @@ Deno.test(`${TEST_MODULE} — HTML`, async (test) => {
     </html>,
   );
 
-  await assertSnapshot(test, query(document, headerSelector));
+  await assertSnapshot(test, rawText(query(document, headerSelector)));
 });
