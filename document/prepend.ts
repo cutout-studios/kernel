@@ -56,7 +56,7 @@ export const prepend = (
   const store = document.store[0],
     createElementID = createIdentifierTokenFactory(),
     ancestryStack = [ROOT_ELEMENT_TOKEN],
-    descendantCounter = new Map();
+    descendantCounter = new Map<XOIdentifierToken, number>();
 
   let currentParent = ROOT_ELEMENT_TOKEN,
     currentElement = createElementID(),
@@ -69,7 +69,7 @@ export const prepend = (
           store,
           currentParent,
           currentElement,
-          descendantCounter.getOrInsert(currentParent, 0),
+          tokenizeValue(descendantCounter.getOrInsert(currentParent, 0)),
         );
 
         ancestryStack.push(currentElement);
@@ -118,7 +118,7 @@ export const prepend = (
           store,
           currentParent,
           token as XOPrimitiveToken,
-          descendantCounter.getOrInsert(currentParent, 0),
+          tokenizeValue(descendantCounter.getOrInsert(currentParent, 0)),
         );
 
         _incrementMapKey(descendantCounter, currentParent);

@@ -10,7 +10,6 @@ import {
   unionGuardFactory,
   XO_DATA_MALFORMED_ERROR_CODE,
   XO_OPERATION_UNSUPPORTED_ERROR_CODE,
-  XOError,
 } from "@internal";
 
 import {
@@ -49,8 +48,8 @@ export const create = (query: string): Selector[] => {
       pointer = pointer ? (pointer[3] = result) : (root = result);
     }
 
-    if (!root) throw new XOError(XO_DATA_MALFORMED_ERROR_CODE);
-    selectors.push(root);
+    if (!root) throwError(XO_DATA_MALFORMED_ERROR_CODE); 
+    else selectors.push(root);
   }
 
   return Object.assign(selectors, {
@@ -93,7 +92,7 @@ function _parseSubqueryMatch({ groups }: RegExpExecArray): Selector {
   }
 
   if (_isCombinator(combinator)) result[2] = combinator;
-  else if (combinator) throw new XOError(XO_DATA_MALFORMED_ERROR_CODE);
+  else if (combinator) throwError(XO_DATA_MALFORMED_ERROR_CODE);
 
   return result;
 }

@@ -2,7 +2,7 @@ import {
   XO_IDENTIFIER_TOKEN_ID,
   type XOIdentifierToken,
 } from "@cutout/kernel/jsx/token";
-import { XOError } from "@internal";
+import { throwError } from "@internal";
 
 import {
   BIN_TO_BYTES,
@@ -71,7 +71,7 @@ function _incrementBuffer(value: Uint8Array): Uint8Array<ArrayBuffer> {
 }
 
 function _timeToBytes(time: number, bytes: number): Uint8Array {
-  if (bytes > TIMESTAMP_BYTE_LIMIT) throw new XOError();
+  if (bytes > TIMESTAMP_BYTE_LIMIT) throwError();
 
   const result = new Uint8Array(bytes);
 

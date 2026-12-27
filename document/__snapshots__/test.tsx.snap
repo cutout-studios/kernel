@@ -1,6 +1,18 @@
 export const snapshot = {};
 
+snapshot[`document 1`] = `'<username<user"1"<username<user id="2"></user><username<user id="2"></user>Janet'`;
+
+snapshot[`document 2`] = `'<username<user id="1"></user><username<user"1"<username<user id="2"></user><username<user id="2"></user>Janet'`;
+
+snapshot[`document — multiple children 1`] = `'<username<user id="1"><email></email>bob@example.com<role></role>admin</user>'`;
+
 snapshot[`document — deep nesting 1`] = `'<name<member<team<org id="1"></org>'`;
+
+snapshot[`document — class selector 1`] = `'<username<user class="admin employee"></user><username<user"employee"<username<user class="admin employee"></user><username<user class="admin employee"></user>Janet<username<user class="admin"></user><username<user class="admin"></user>Ross'`;
+
+snapshot[`document — class selector 2`] = `'<username<user class="admin"></user><username<user class="admin employee"></user>'`;
+
+snapshot[`document — class selector 3`] = `'<username<user class="admin employee"></user>'`;
 
 snapshot[`document — HTML 1`] = `
 [
