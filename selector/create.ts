@@ -48,7 +48,7 @@ export const create = (query: string): Selector[] => {
       pointer = pointer ? (pointer[3] = result) : (root = result);
     }
 
-    if (!root) throwError(XO_DATA_MALFORMED_ERROR_CODE); 
+    if (!root) throwError(XO_DATA_MALFORMED_ERROR_CODE);
     else selectors.push(root);
   }
 
