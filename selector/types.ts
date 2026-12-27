@@ -5,7 +5,10 @@ import type {
 } from "@cutout/kernel/jsx/token";
 import type { ATTRIBUTE_OPERATORS, COMBINATORS } from "./constants.ts";
 
+/** TODO */
 export type Combinator = typeof COMBINATORS[number];
+
+/** TODO */
 export type AttributeOperator = typeof ATTRIBUTE_OPERATORS[number];
 
 /**

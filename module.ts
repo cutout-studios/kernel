@@ -1,39 +1,34 @@
-// JSX
+// -- API
 export * from "@cutout/kernel/jsx";
-export type {
-  XOIdentifierToken,
-  XOElementToken,
-  XONullToken,
-  XOPrimitiveToken,
-  XOPromiseToken,
-  XOSyntaxToken,
-  XOAttributeToken,
-  XOStringToken
-} from "@cutout/kernel/jsx/token";
+export * from "@cutout/kernel/jsx/token";
 
-// Selector
 export {
   createSelector,
-  type XOSelector,
-  type XOSelectorCombinator,
-  type XOAttributeSelector,
-  type XOAttributeSelectorOperator
+  XO_SELECTOR_ATTRIBUTE_OPERATORS,
+  XO_SELECTOR_COMBINATORS,
 } from "@cutout/kernel/selector";
 
-// Element
 export { createElement } from "@cutout/kernel/element";
 export { createStylesheet } from "@cutout/kernel/element/stylesheet";
 
-// Document
 export {
   createDocument,
   prependDocument,
   queryDocument,
-  type XODocument,
-  type XODocumentOptions,
 } from "@cutout/kernel/document";
-export {
-  type XOStore,
-  type XOStorePath,
-  type XOStoreSegment,
+
+// -- Types
+export type {
+  XOAttributeSelector,
+  XOAttributeSelectorOperator,
+  XOSelector,
+  XOSelectorCombinator,
+} from "@cutout/kernel/selector";
+
+export type {
+  XOStore,
+  XOStorePath,
+  XOStoreSegment,
 } from "@cutout/kernel/document/store";
+
+export type { XODocument, XODocumentOptions } from "@cutout/kernel/document";

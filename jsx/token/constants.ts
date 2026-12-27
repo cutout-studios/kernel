@@ -48,6 +48,7 @@ export const ATTRIBUTE_TOKEN = 0xE;
 /** Marks a special unique string for internal tracking. */
 export const IDENTIFIER_TOKEN = 0xF;
 
+/** Convenience list of all token IDs. */
 export const TOKENS = [
   UNKNOWN_TOKEN,
   GENERATOR_TOKEN,

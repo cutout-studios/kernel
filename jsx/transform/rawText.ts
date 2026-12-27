@@ -1,19 +1,19 @@
 import {
-  XO_ARRAY_TOKEN,
-  XO_ATTRIBUTE_TOKEN,
-  XO_BOOLEAN_TOKEN,
+  XO_ARRAY_TOKEN_ID,
+  XO_ATTRIBUTE_TOKEN_ID,
+  XO_BOOLEAN_TOKEN_ID,
   XO_CHILDREN_LABEL,
-  XO_ELEMENT_CLOSE_TOKEN,
-  XO_ELEMENT_OPEN_TOKEN,
+  XO_ELEMENT_CLOSE_TOKEN_ID,
+  XO_ELEMENT_OPEN_TOKEN_ID,
   XO_FRAGMENT_LABEL,
-  XO_FUNCTION_TOKEN,
-  XO_NULL_TOKEN,
-  XO_NUMBER_TOKEN,
-  XO_OBJECT_TOKEN,
-  XO_PROMISE_TOKEN,
-  XO_STRING_TOKEN,
-  XO_SYMBOL_TOKEN,
-  XO_UNDEFINED_TOKEN,
+  XO_FUNCTION_TOKEN_ID,
+  XO_NULL_TOKEN_ID,
+  XO_NUMBER_TOKEN_ID,
+  XO_OBJECT_TOKEN_ID,
+  XO_PROMISE_TOKEN_ID,
+  XO_STRING_TOKEN_ID,
+  XO_SYMBOL_TOKEN_ID,
+  XO_UNDEFINED_TOKEN_ID,
 } from "@cutout/kernel/jsx/token";
 
 import type { Transform } from "./types.ts";
@@ -43,27 +43,27 @@ export const rawText: Transform<string> = (jsx): string => {
 
   for (const [type, value] of jsx[1]()) {
     switch (type) {
-      case XO_ELEMENT_OPEN_TOKEN:
+      case XO_ELEMENT_OPEN_TOKEN_ID:
         _openElement(state, value);
         break;
-      case XO_ELEMENT_CLOSE_TOKEN:
+      case XO_ELEMENT_CLOSE_TOKEN_ID:
         _closeElement(state, value);
         break;
-      case XO_ATTRIBUTE_TOKEN:
+      case XO_ATTRIBUTE_TOKEN_ID:
         _addAttribute(state, value);
         break;
-      case XO_STRING_TOKEN:
-      case XO_SYMBOL_TOKEN:
-      case XO_FUNCTION_TOKEN:
-      case XO_OBJECT_TOKEN:
-      case XO_ARRAY_TOKEN:
-      case XO_BOOLEAN_TOKEN:
-      case XO_NUMBER_TOKEN:
+      case XO_STRING_TOKEN_ID:
+      case XO_SYMBOL_TOKEN_ID:
+      case XO_FUNCTION_TOKEN_ID:
+      case XO_OBJECT_TOKEN_ID:
+      case XO_ARRAY_TOKEN_ID:
+      case XO_BOOLEAN_TOKEN_ID:
+      case XO_NUMBER_TOKEN_ID:
         _addAttributeValue(state, value);
         break;
-      case XO_NULL_TOKEN:
-      case XO_UNDEFINED_TOKEN:
-      case XO_PROMISE_TOKEN:
+      case XO_NULL_TOKEN_ID:
+      case XO_UNDEFINED_TOKEN_ID:
+      case XO_PROMISE_TOKEN_ID:
       default:
         break;
     }

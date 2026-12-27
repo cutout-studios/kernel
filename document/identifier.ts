@@ -1,5 +1,5 @@
 import {
-  XO_IDENTIFIER_TOKEN,
+  XO_IDENTIFIER_TOKEN_ID,
   type XOIdentifierToken,
 } from "@cutout/kernel/jsx/token";
 import { XOError } from "@internal";
@@ -50,7 +50,7 @@ export function createIdentifierTokenFactory(
     result.set(_timeToBytes(lastTime, timeByteLength));
     result.set(lastRandom, timeByteLength);
 
-    return [XO_IDENTIFIER_TOKEN, _encode(result)];
+    return [XO_IDENTIFIER_TOKEN_ID, _encode(result)];
   };
 }
 

@@ -1,8 +1,8 @@
 import {
   tokenizeValue,
-  XO_ATTRIBUTE_TOKEN,
-  XO_ELEMENT_OPEN_TOKEN,
-  XO_STRING_TOKEN,
+  XO_ATTRIBUTE_TOKEN_ID,
+  XO_ELEMENT_OPEN_TOKEN_ID,
+  XO_STRING_TOKEN_ID,
   type XOStringToken,
 } from "@cutout/kernel/jsx/token";
 import {
@@ -75,16 +75,16 @@ function _parseSubqueryMatch({ groups }: RegExpExecArray): Selector {
     const { t: tag, i: id, c: className, a: attribute } = piece.groups!;
     if (id || className || attribute) result[1] ??= [];
 
-    if (tag) result[0] = [XO_ELEMENT_OPEN_TOKEN, tag];
+    if (tag) result[0] = [XO_ELEMENT_OPEN_TOKEN_ID, tag];
     else if (id) {
       result[1]!.push([
-        [XO_ATTRIBUTE_TOKEN, "id"],
-        [XO_STRING_TOKEN, id],
+        [XO_ATTRIBUTE_TOKEN_ID, "id"],
+        [XO_STRING_TOKEN_ID, id],
       ]);
     } else if (className) {
       result[1]!.push([
-        [XO_ATTRIBUTE_TOKEN, "class"],
-        [XO_STRING_TOKEN, className],
+        [XO_ATTRIBUTE_TOKEN_ID, "class"],
+        [XO_STRING_TOKEN_ID, className],
       ]);
     } else if (attribute) {
       const parsed = _parseAttribute(attribute);
@@ -108,7 +108,7 @@ function _parseAttribute(
   if (!attributeMatch?.groups) return;
   const { k: key, v: value, o: operator, c: casing } = attributeMatch.groups;
   if (!key) return;
-  const result: AttributeSelector = [[XO_ATTRIBUTE_TOKEN, key]];
+  const result: AttributeSelector = [[XO_ATTRIBUTE_TOKEN_ID, key]];
   if (value) {
     result[1] = tokenizeValue(
       value.replace(/^["']|["']$/g, ""),

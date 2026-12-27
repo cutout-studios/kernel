@@ -1,4 +1,4 @@
-import { XO_NULL_TOKEN, type XONullToken } from "@cutout/kernel/jsx/token";
+import { XO_NULL_TOKEN_ID, type XONullToken } from "@cutout/kernel/jsx/token";
 import type { Store, StorePath, StoreSegment } from "./types.ts";
 
 type SerializedPathTrie = Map<string, SerializedPathTrie>;
@@ -20,7 +20,7 @@ export const createMemoryStore = (paths: StorePath[] = []): Store => {
         pointer = pointer.get(segmentString) as SerializedPathTrie;
       }
 
-      return [XO_NULL_TOKEN, null] as XONullToken;
+      return [XO_NULL_TOKEN_ID, null] as XONullToken;
     };
 
   for (const path of paths) write(path);

@@ -4,7 +4,7 @@ import type { XOSelector } from "@cutout/kernel/selector";
 
 /**
  * TODO
- * @param rules 
+ * @param rules
  * @returns {CSSStyleSheet}
  */
 export function create(

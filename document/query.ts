@@ -3,10 +3,10 @@ import type { XOJSX } from "@cutout/kernel/jsx";
 import {
   isPromiseToken,
   tokenizeValue,
-  XO_ATTRIBUTE_TOKEN,
-  XO_ELEMENT_CLOSE_TOKEN,
-  XO_GENERATOR_TOKEN,
-  XO_IDENTIFIER_TOKEN,
+  XO_ATTRIBUTE_TOKEN_ID,
+  XO_ELEMENT_CLOSE_TOKEN_ID,
+  XO_GENERATOR_TOKEN_ID,
+  XO_IDENTIFIER_TOKEN_ID,
   XO_TOKEN_VALUE_INDEX,
   type XOAttributeToken,
   type XOElementCloseToken,
@@ -34,8 +34,8 @@ import type { Document } from "./types.ts";
 // ISSUE(#100): properly resolve CSS combinators and attribute comparators
 /**
  * TBD
- * @param {Document} document 
- * @param {XOSelector[]} selector 
+ * @param {Document} document
+ * @param {XOSelector[]} selector
  * @returns {XOJSX}
  */
 export const query = (
@@ -45,7 +45,7 @@ export const query = (
   const { store: [store] } = document, [read] = store;
 
   return [
-    XO_GENERATOR_TOKEN,
+    XO_GENERATOR_TOKEN_ID,
     function* () {
       let results;
 
@@ -91,7 +91,7 @@ export const query = (
       }
 
       for (const result of results ?? []) {
-        yield* _retrieveElement(store, [XO_IDENTIFIER_TOKEN, result])
+        yield* _retrieveElement(store, [XO_IDENTIFIER_TOKEN_ID, result])
           [XO_TOKEN_VALUE_INDEX]();
       }
     },
@@ -102,7 +102,7 @@ const _retrieveElement = (
   [read]: XOStore,
   elementID: XOIdentifierToken,
 ): XOJSX => [
-  XO_GENERATOR_TOKEN,
+  XO_GENERATOR_TOKEN_ID,
   function* () {
     let stack: [XOIdentifierToken | XOOutputToken, boolean][] = [[
       elementID,
@@ -152,7 +152,7 @@ const _retrieveElement = (
               [childType] = valueToken;
             elementChildren[childPosition] = [
               valueToken as XOOutputToken,
-              childType === XO_IDENTIFIER_TOKEN,
+              childType === XO_IDENTIFIER_TOKEN_ID,
             ];
             break;
           }
@@ -163,7 +163,7 @@ const _retrieveElement = (
 
       if (elementChildren.length) {
         yield [
-          XO_ATTRIBUTE_TOKEN,
+          XO_ATTRIBUTE_TOKEN_ID,
           ELEMENT_STORE_LABEL__CHILDREN,
         ] as XOAttributeToken;
       }
@@ -171,7 +171,7 @@ const _retrieveElement = (
       stack = [
         ...stack,
         [[
-          XO_ELEMENT_CLOSE_TOKEN,
+          XO_ELEMENT_CLOSE_TOKEN_ID,
           currentElementTag!,
         ], false] as [XOElementCloseToken, boolean],
         ...(elementChildren.reverse()),

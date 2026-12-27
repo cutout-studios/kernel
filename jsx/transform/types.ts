@@ -1,10 +1,10 @@
-import type { XOJSXToken } from "@cutout/kernel/jsx/token";
+import type { XOJSX } from "@cutout/kernel/jsx";
 import type { AnyShape, EmptyShape } from "@internal";
 
 /**
- * A "projection" is a function used to cast JSX to a different format.
+ * A "transform" is a function used to cast JSX to a different format.
  */
 export type Transform<T = unknown, O extends AnyShape = EmptyShape> = (
-  jsx: XOJSXToken,
+  jsx: XOJSX,
   options?: O,
 ) => T;

@@ -5,6 +5,7 @@ export const SUBSEQUENT_COMBINATOR = "~";
 export const COLUMN_COMBINATOR = "||";
 export const DESCENDANT_COMBINATOR = " ";
 
+/** TODO */
 export const COMBINATORS = [
   LIST_COMBINATOR,
   CHILD_COMBINATOR,
@@ -20,6 +21,7 @@ export const ATTRIBUTE_IN_TEXT = "*=";
 export const ATTRIBUTE_STARTS_WITH = "^=";
 export const ATTRIBUTE_ENDS_WITH = "$=";
 
+/** TODO */
 export const ATTRIBUTE_OPERATORS = [
   ATTRIBUTE_EQUALS,
   ATTRIBUTE_IN_LIST,

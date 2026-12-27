@@ -4,4 +4,10 @@ export type {
   Combinator as XOSelectorCombinator,
   Selector as XOSelector,
 } from "./types.ts";
+
+export {
+  ATTRIBUTE_OPERATORS as XO_SELECTOR_ATTRIBUTE_OPERATORS,
+  COMBINATORS as XO_SELECTOR_COMBINATORS,
+} from "./constants.ts";
+
 export { create as createSelector } from "./create.ts";

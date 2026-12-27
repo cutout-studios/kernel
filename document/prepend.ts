@@ -3,23 +3,23 @@ import type { XOJSX } from "@cutout/kernel/jsx";
 import {
   isPrimitiveToken,
   tokenizeValue,
-  XO_ARRAY_TOKEN,
-  XO_ATTRIBUTE_TOKEN,
-  XO_BOOLEAN_TOKEN,
+  XO_ARRAY_TOKEN_ID,
+  XO_ATTRIBUTE_TOKEN_ID,
+  XO_BOOLEAN_TOKEN_ID,
   XO_CHILDREN_LABEL,
-  XO_ELEMENT_CLOSE_TOKEN,
-  XO_ELEMENT_OPEN_TOKEN,
-  XO_FUNCTION_TOKEN,
-  XO_IDENTIFIER_TOKEN,
-  XO_NULL_TOKEN,
-  XO_NUMBER_TOKEN,
-  XO_OBJECT_TOKEN,
-  XO_PROMISE_TOKEN,
-  XO_STRING_TOKEN,
-  XO_SYMBOL_TOKEN,
+  XO_ELEMENT_CLOSE_TOKEN_ID,
+  XO_ELEMENT_OPEN_TOKEN_ID,
+  XO_FUNCTION_TOKEN_ID,
+  XO_IDENTIFIER_TOKEN_ID,
+  XO_NULL_TOKEN_ID,
+  XO_NUMBER_TOKEN_ID,
+  XO_OBJECT_TOKEN_ID,
+  XO_PROMISE_TOKEN_ID,
+  XO_STRING_TOKEN_ID,
+  XO_SYMBOL_TOKEN_ID,
   XO_TOKEN_TYPE_INDEX,
   XO_TOKEN_VALUE_INDEX,
-  XO_UNDEFINED_TOKEN,
+  XO_UNDEFINED_TOKEN_ID,
   type XOAttributeToken,
   type XOElementToken,
   type XOIdentifierToken,
@@ -45,8 +45,8 @@ import type { Document } from "./types.ts";
 
 /**
  * TBD
- * @param document 
- * @param value 
+ * @param document
+ * @param value
  * @returns {Document}
  */
 export const prepend = (
@@ -63,7 +63,7 @@ export const prepend = (
     currentAttribute = null;
   for (const token of value[XO_TOKEN_VALUE_INDEX]()) {
     switch (token[XO_TOKEN_TYPE_INDEX]) {
-      case XO_ELEMENT_OPEN_TOKEN: {
+      case XO_ELEMENT_OPEN_TOKEN_ID: {
         _storeElementTag(store, currentElement, token);
         _storeElementChild(
           store,
@@ -79,25 +79,25 @@ export const prepend = (
         currentAttribute = null;
         break;
       }
-      case XO_ATTRIBUTE_TOKEN:
+      case XO_ATTRIBUTE_TOKEN_ID:
         if (token[XO_TOKEN_VALUE_INDEX] === XO_CHILDREN_LABEL) break;
         currentAttribute = token;
         break;
-      case XO_ELEMENT_CLOSE_TOKEN:
+      case XO_ELEMENT_CLOSE_TOKEN_ID:
         ancestryStack.pop();
         currentElement = createElementID();
         currentParent = ancestryStack.at(-1)!;
         /* falls through */
-      case XO_UNDEFINED_TOKEN:
+      case XO_UNDEFINED_TOKEN_ID:
         currentAttribute = null;
         break;
-      case XO_BOOLEAN_TOKEN:
-      case XO_STRING_TOKEN:
-      case XO_NUMBER_TOKEN:
-      case XO_SYMBOL_TOKEN:
-      case XO_ARRAY_TOKEN:
-      case XO_OBJECT_TOKEN:
-      case XO_NULL_TOKEN:
+      case XO_BOOLEAN_TOKEN_ID:
+      case XO_STRING_TOKEN_ID:
+      case XO_NUMBER_TOKEN_ID:
+      case XO_SYMBOL_TOKEN_ID:
+      case XO_ARRAY_TOKEN_ID:
+      case XO_OBJECT_TOKEN_ID:
+      case XO_NULL_TOKEN_ID:
         if (currentAttribute) {
           _storeElementAttribute(
             store,
@@ -124,10 +124,10 @@ export const prepend = (
         _incrementMapKey(descendantCounter, currentParent);
 
         break;
-      case XO_PROMISE_TOKEN:
+      case XO_PROMISE_TOKEN_ID:
         throwError(XO_OPERATION_UNSUPPORTED_ERROR_CODE);
         /* falls through */
-      case XO_FUNCTION_TOKEN:
+      case XO_FUNCTION_TOKEN_ID:
         throwError(XO_DATA_MALFORMED_ERROR_CODE);
     }
   }
@@ -183,7 +183,7 @@ const _storeElementAttribute = (
   // The class list is an implicit array; we must add each class separately.
   if (
     attributeKey[XO_TOKEN_VALUE_INDEX] === "class" &&
-    attributeValue[XO_TOKEN_TYPE_INDEX] === XO_STRING_TOKEN
+    attributeValue[XO_TOKEN_TYPE_INDEX] === XO_STRING_TOKEN_ID
   ) {
     reverseLookupStrings = attributeValue[XO_TOKEN_VALUE_INDEX].trim()
       .split(/\s+/);
@@ -205,7 +205,7 @@ const _storeElementChild = (
   child: XOIdentifierToken | XOPrimitiveToken,
   position: XONumberToken,
 ) => {
-  if (child[XO_TOKEN_TYPE_INDEX] === XO_IDENTIFIER_TOKEN) {
+  if (child[XO_TOKEN_TYPE_INDEX] === XO_IDENTIFIER_TOKEN_ID) {
     write([
       ELEMENT_STORE_PREFIX,
       child,

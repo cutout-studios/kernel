@@ -66,6 +66,13 @@ export type UnknownToken = AnyToken<
   unknown
 >;
 
+/**
+ * A token representing a JSX generator.
+ *
+ * JSX Generators are allow us to yield tokens
+ * dynamically, which is great for streaming SSR or lazy evaluation.
+ * It yields OutputXOTokens on demand.
+ */
 export type JSXGeneratorToken = AnyToken<
   typeof GENERATOR_TOKEN,
   () => Generator<OutputToken>
