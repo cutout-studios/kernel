@@ -1,7 +1,5 @@
 /// <reference lib="dom" />
 
-/** @jsxImportSource @cutout/kernel */
-
 import type { XOJSX } from "@cutout/kernel/jsx";
 import {
   tokenizeValue,

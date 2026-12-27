@@ -5,4 +5,3 @@ export type {
   Selector as XOSelector,
 } from "./types.ts";
 export { create as createSelector } from "./create.ts";
-export { query as querySelector } from "./query.ts";

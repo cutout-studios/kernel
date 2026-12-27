@@ -8,6 +8,7 @@ snapshot[`store/selector 1`] = `
       "div",
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -31,6 +32,7 @@ snapshot[`store/selector 2`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -64,6 +66,7 @@ snapshot[`store/selector 3`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -84,6 +87,7 @@ snapshot[`store/selector 4`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -114,6 +118,7 @@ snapshot[`store/selector 5`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -130,6 +135,7 @@ snapshot[`store/selector - attributes 1`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -149,6 +155,7 @@ snapshot[`store/selector - attributes 2`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -188,6 +195,7 @@ snapshot[`store/selector - attributes 3`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -209,6 +217,7 @@ snapshot[`store/selector - attributes 4`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -230,6 +239,7 @@ snapshot[`store/selector - attributes 5`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -252,6 +262,7 @@ snapshot[`store/selector - attributes 6`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -274,6 +285,7 @@ snapshot[`store/selector - attributes 7`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -300,6 +312,7 @@ snapshot[`store/selector - attributes 8`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -336,6 +349,7 @@ snapshot[`store/selector - attributes 9`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -367,6 +381,7 @@ snapshot[`store/selector - attributes 10`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -408,6 +423,7 @@ snapshot[`store/selector - attributes 11`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -425,6 +441,7 @@ snapshot[`store/selector - list 1`] = `
       "span",
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -466,6 +483,7 @@ snapshot[`store/selector - list 2`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -501,6 +519,7 @@ snapshot[`store/selector - list 3`] = `
       "h5",
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -534,6 +553,7 @@ snapshot[`store/selector - list 4`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -553,6 +573,7 @@ snapshot[`store/selector - combinators 1`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -572,6 +593,7 @@ snapshot[`store/selector - combinators 2`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -602,6 +624,7 @@ snapshot[`store/selector - combinators 3`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -644,6 +667,7 @@ snapshot[`store/selector - combinators 4`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -680,6 +704,7 @@ snapshot[`store/selector - combinators 5`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -716,6 +741,7 @@ snapshot[`store/selector - combinators 6`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -752,6 +778,7 @@ snapshot[`store/selector - combinators 7`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -801,6 +828,7 @@ snapshot[`store/selector - combinators 8`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;
 
@@ -863,5 +891,6 @@ snapshot[`store/selector - combinators 9`] = `
       ],
     ],
   ],
+  toString: [Function: toString],
 ]
 `;

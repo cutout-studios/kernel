@@ -2,12 +2,11 @@
 
 import type { XOSelector } from "@cutout/kernel/selector";
 
-export const create = (
+export function create(
   // TODO (#108): Exhaustive CSS ruleset types
-  rules: Map<XOSelector[], Record<string, string | number>>,
-  options?: CSSStyleSheetInit,
-): CSSStyleSheet => {
-  const sheet = new CSSStyleSheet(options);
+  ...rules: [string | XOSelector[], Record<string, string | number>][]
+): CSSStyleSheet {
+  const sheet = new CSSStyleSheet();
 
   for (const [selectors, rule] of rules) {
     let ruleset = "";
@@ -20,4 +19,4 @@ export const create = (
   }
 
   return sheet;
-};
+}

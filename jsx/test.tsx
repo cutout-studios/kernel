@@ -1,5 +1,3 @@
-/** @jsxImportSource @cutout/kernel */
-
 import { assertSnapshot } from "@std/testing/snapshot";
 import type { XOJSX } from "./module.ts";
 

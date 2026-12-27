@@ -1,5 +1,9 @@
 {
   "name": "@cutout/kernel",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "@cutout/kernel"
+  },
   "version": "0.0.1",
   "exports": {
     ".": "./module.ts",
@@ -9,7 +13,6 @@
     "./element/stylesheet": "./element/stylesheet/module.ts",
     "./jsx": "./jsx/module.ts",
     "./jsx-runtime": "./jsx/module.ts",
-    "./jsx/jsx-runtime": "./jsx/module.ts",
     "./jsx/transform": "./jsx/transform/module.ts",
     "./jsx/token": "./jsx/token/module.ts",
     // "./server": "./server/module.ts",
@@ -35,7 +38,7 @@
     "@std/testing": "jsr:@std/testing"
   },
   "tasks": {
-    "docs:lint": "deno doc --lint ./**/module.ts",
+    "docs:lint": "deno doc --lint module.ts",
     "bundle:size": "bash ./.github/workflows/scripts/getBundleSizes.sh"
   }
 }
