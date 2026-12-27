@@ -1,22 +1,20 @@
-/** @jsxImportSource @cutout/kernel */
-
 import { assertSnapshot } from "@std/testing/snapshot";
-import type { JSXGeneratorToken } from "./token/types.ts";
+import type { XOJSX } from "./module.ts";
 
 const TEST_GROUP = "jsx";
 
-Deno.test(`${TEST_GROUP}`, assertXOJsxSnapshot(<div></div>));
+Deno.test(`${TEST_GROUP}`, assertXOJSXSnapshot(<div></div>));
 
 Deno.test(
   `${TEST_GROUP} - attributes`,
-  assertXOJsxSnapshot(
+  assertXOJSXSnapshot(
     <div style={{ color: "red" }} id="my-cool-div"></div>,
   ),
 );
 
 Deno.test(
   `${TEST_GROUP} - children`,
-  assertXOJsxSnapshot(
+  assertXOJSXSnapshot(
     <ul>
       <li>Child #1</li>
       <li>Child #2</li>
@@ -27,7 +25,7 @@ Deno.test(
 
 Deno.test(
   `${TEST_GROUP} - mapped children`,
-  assertXOJsxSnapshot(
+  assertXOJSXSnapshot(
     <ul>
       {["Child #1", "Child #2", "Child #3"].map((message, index) => (
         <li key={index}>{message}</li>
@@ -38,7 +36,7 @@ Deno.test(
 
 Deno.test(
   `${TEST_GROUP} - children + attributes`,
-  assertXOJsxSnapshot(
+  assertXOJSXSnapshot(
     <ul id="main">
       <li class="selected">Child #1</li>
       <li>Child #2</li>
@@ -49,7 +47,7 @@ Deno.test(
 
 Deno.test(
   `${TEST_GROUP} - nested children`,
-  assertXOJsxSnapshot(
+  assertXOJSXSnapshot(
     <div>
       <div>
         <div>
@@ -66,7 +64,7 @@ Deno.test(
 
 Deno.test(
   `${TEST_GROUP} - nested children + attributes`,
-  assertXOJsxSnapshot(
+  assertXOJSXSnapshot(
     <div id="1">
       <div id="2">
         <div id="3" onClick={() => console.log("Hello from id #3!")}>
@@ -83,7 +81,7 @@ Deno.test(
 
 Deno.test(
   `${TEST_GROUP} - fragment`,
-  assertXOJsxSnapshot(
+  assertXOJSXSnapshot(
     <>
       <span>Hello #1</span>
       <span>Hello #2</span>
@@ -96,13 +94,13 @@ Deno.test(
   (test) => {
     const MyElement = ({ hello }: { hello: string }) => <div>{hello}</div>;
 
-    assertXOJsxSnapshot(
+    assertXOJSXSnapshot(
       <MyElement hello="Hello, Daniel!" />,
     )(test);
   },
 );
 
-function assertXOJsxSnapshot([, render]: JSXGeneratorToken) {
+function assertXOJSXSnapshot([, render]: XOJSX) {
   return async (test: Deno.TestContext) =>
     await assertSnapshot(test, [...render()]);
 }

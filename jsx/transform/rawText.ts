@@ -1,10 +1,22 @@
 import {
+  XO_ARRAY_TOKEN_ID,
+  XO_ATTRIBUTE_TOKEN_ID,
+  XO_BOOLEAN_TOKEN_ID,
   XO_CHILDREN_LABEL,
+  XO_ELEMENT_CLOSE_TOKEN_ID,
+  XO_ELEMENT_OPEN_TOKEN_ID,
   XO_FRAGMENT_LABEL,
-  XOTokenType,
+  XO_FUNCTION_TOKEN_ID,
+  XO_NULL_TOKEN_ID,
+  XO_NUMBER_TOKEN_ID,
+  XO_OBJECT_TOKEN_ID,
+  XO_PROMISE_TOKEN_ID,
+  XO_STRING_TOKEN_ID,
+  XO_SYMBOL_TOKEN_ID,
+  XO_UNDEFINED_TOKEN_ID,
 } from "@cutout/kernel/jsx/token";
 
-import type { Projection } from "./types.ts";
+import type { Transform } from "./types.ts";
 
 /**
  * A spartan projection that attempts to provide an as-close-to-the-source as possible text representation of the provided JSX.
@@ -20,7 +32,7 @@ import type { Projection } from "./types.ts";
  * rawText(<div></div>); // => "<div></div>"
  * ```
  */
-export const rawText: Projection<string> = (jsx): string => {
+export const rawText: Transform<string> = (jsx): string => {
   const state: _FormatState = {
     result: "",
     context: {
@@ -31,27 +43,27 @@ export const rawText: Projection<string> = (jsx): string => {
 
   for (const [type, value] of jsx[1]()) {
     switch (type) {
-      case XOTokenType.ELEMENT_OPEN:
+      case XO_ELEMENT_OPEN_TOKEN_ID:
         _openElement(state, value);
         break;
-      case XOTokenType.ELEMENT_CLOSE:
+      case XO_ELEMENT_CLOSE_TOKEN_ID:
         _closeElement(state, value);
         break;
-      case XOTokenType.ATTRIBUTE:
+      case XO_ATTRIBUTE_TOKEN_ID:
         _addAttribute(state, value);
         break;
-      case XOTokenType.STRING:
-      case XOTokenType.SYMBOL:
-      case XOTokenType.FUNCTION:
-      case XOTokenType.OBJECT:
-      case XOTokenType.ARRAY:
-      case XOTokenType.BOOLEAN:
-      case XOTokenType.NUMBER:
+      case XO_STRING_TOKEN_ID:
+      case XO_SYMBOL_TOKEN_ID:
+      case XO_FUNCTION_TOKEN_ID:
+      case XO_OBJECT_TOKEN_ID:
+      case XO_ARRAY_TOKEN_ID:
+      case XO_BOOLEAN_TOKEN_ID:
+      case XO_NUMBER_TOKEN_ID:
         _addAttributeValue(state, value);
         break;
-      case XOTokenType.NULL:
-      case XOTokenType.UNDEFINED:
-      case XOTokenType.PROMISE:
+      case XO_NULL_TOKEN_ID:
+      case XO_UNDEFINED_TOKEN_ID:
+      case XO_PROMISE_TOKEN_ID:
       default:
         break;
     }

@@ -1,9 +1,7 @@
-/** @jsxImportSource @cutout/kernel */
-
 import { assertSnapshot } from "@std/testing/snapshot";
 import { rawText } from "./rawText.ts";
 
-const TEST_GROUP = "jsx/projections";
+const TEST_GROUP = "jsx/transform";
 
 Deno.test(`${TEST_GROUP} - rawText`, (test) =>
   assertSnapshot(test, rawText(<div></div>)));

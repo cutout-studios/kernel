@@ -1,5 +1,8 @@
-import { type XOIdentifierToken, XOTokenType } from "@cutout/kernel/jsx/token";
-import { XOError } from "@internal";
+import {
+  XO_IDENTIFIER_TOKEN_ID,
+  type XOIdentifierToken,
+} from "@cutout/kernel/jsx/token";
+import { throwError } from "@internal";
 
 import {
   BIN_TO_BYTES,
@@ -9,7 +12,7 @@ import {
   TIMESTAMP_BYTE_LIMIT,
 } from "./constants.ts";
 
-export function getIdentifierTokenFactory(
+export function createIdentifierTokenFactory(
   {
     totalByteLength = DEFAULT_IDENTIFIER_BYTE_LENGTH,
   } = {},
@@ -47,7 +50,7 @@ export function getIdentifierTokenFactory(
     result.set(_timeToBytes(lastTime, timeByteLength));
     result.set(lastRandom, timeByteLength);
 
-    return [XOTokenType.IDENTIFIER, _encode(result)];
+    return [XO_IDENTIFIER_TOKEN_ID, _encode(result)];
   };
 }
 
@@ -68,7 +71,7 @@ function _incrementBuffer(value: Uint8Array): Uint8Array<ArrayBuffer> {
 }
 
 function _timeToBytes(time: number, bytes: number): Uint8Array {
-  if (bytes > TIMESTAMP_BYTE_LIMIT) throw new XOError();
+  if (bytes > TIMESTAMP_BYTE_LIMIT) throwError();
 
   const result = new Uint8Array(bytes);
 
