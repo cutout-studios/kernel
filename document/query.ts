@@ -135,8 +135,6 @@ const _retrieveElement = (
 
         const [[, resultType], keyToken, valueToken] = result as XOStorePath;
 
-        console.log({ result });
-
         switch (resultType) {
           case ELEMENT_STORE_LABEL__TAGS: {
             yield keyToken as XOElementToken;
