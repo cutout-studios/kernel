@@ -1,4 +1,3 @@
-import type { XOStore } from "@cutout/kernel/document/store";
 import type { XOJSX } from "@cutout/kernel/jsx";
 
 import { isJSXToken } from "@cutout/kernel/jsx/token";
@@ -13,18 +12,17 @@ export function create(
   _initial?: XOJSX | Options,
   _options: Options = {},
 ): Document {
-  const { store }: Options = _initial && "store" in _initial
+  const { store, id: _id }: Options = _initial && "store" in _initial
       ? _initial
       : _options,
+    id = String(_id || crypto.randomUUID),
     document: Document = {
-      store: store
-        ? (Array.isArray(store) ? store : [store]) as XOStore[]
-        : [createMemoryStore()],
+      id,
+      store: store ? store : [createMemoryStore()],
+      channel: new BroadcastChannel(id),
     };
 
-  if (isJSXToken(_initial)) {
-    prepend(document, _initial);
-  }
+  if (isJSXToken(_initial)) prepend(document, _initial);
 
   return document;
 }

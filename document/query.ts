@@ -34,7 +34,7 @@ import type { Document } from "./types.ts";
 // ISSUE(#100): properly resolve CSS combinators and attribute comparators
 export const query = (
   document: Document,
-  [tag, attributes]: XOSelector,
+  [[tag, attributes]]: XOSelector[],
 ): XOJSX => {
   const { store: [store] } = document, [read] = store;
 

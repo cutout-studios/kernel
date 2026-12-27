@@ -21,4 +21,5 @@ export type Element<A = Record<string, unknown>> = (
 export type Options = {
   tagName?: string;
   document?: XODocument[];
+  stylesheet?: CSSStyleSheet[];
 };

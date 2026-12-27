@@ -53,7 +53,9 @@ export const create = (query: string): Selector[] => {
     selectors.push(root);
   }
 
-  return selectors;
+  return Object.assign(selectors, {
+    toString: () => query,
+  });
 };
 
 // ISSUE(#97): properly handle CSS.escape'd characters

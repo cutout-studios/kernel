@@ -126,7 +126,8 @@ export const prepend = (
     }
   }
 
-  // TODO: notify subscribers
+  // TODO(#109): Subscribe to document selector
+  document.channel.postMessage(Date.now());
 
   return document;
 };

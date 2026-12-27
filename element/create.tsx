@@ -2,10 +2,6 @@
 
 /** @jsxImportSource @cutout/kernel */
 
-// import {
-//   subscribeDocument,
-//   unsubscribeDocument,
-// } from "@cutout/kernel/document";
 import type { XOJSX } from "@cutout/kernel/jsx";
 import {
   XO_ARRAY_TOKEN,
@@ -29,16 +25,18 @@ import type { Element, Options } from "./types.ts";
 
 export const create = (
   render: (attributes: Record<string, unknown>) => XOJSX,
-  { tagName, document: documents = [] }: Options = {},
+  { tagName: _tagName, document: documents = [], stylesheet = [] }: Options =
+    {},
 ): Element<Record<string, unknown>> => {
-  const name = tagName ??
+  const tagName = _tagName ??
     `xo-${
       crypto.subtle.digest("SHA-1", new TextEncoder().encode(render.toString()))
     }`;
 
   customElements.define(
-    name,
+    tagName,
     class extends HTMLElement {
+      #rendering = false;
       #controller = new AbortController();
       #observer = new MutationObserver(this.#render);
 
@@ -48,22 +46,19 @@ export const create = (
           attributeOldValue: true,
         });
 
-        // TODO
-        // for (const document of documents) {
-        //   subscribeDocument(document, this.#render);
-        // }
+        // TODO (#): subscribe to document selector
+        for (const { channel } of documents) {
+          channel.addEventListener("message", () => this.#render(), {
+            signal: this.#controller.signal,
+          });
+        }
 
         this.#render();
       }
 
       disconnectedCallback() {
-        // TODO
-        // for (const document of documents) {
-        //   unsubscribeDocument(document, this.#render);
-        // }
-
-        this.#observer.disconnect();
         this.#controller.abort();
+        this.#observer.disconnect();
       }
 
       get #attributeObject() {
@@ -77,29 +72,36 @@ export const create = (
       }
 
       #render() {
-        if (!this.shadowRoot) this.attachShadow({ mode: "open" });
-
-        const selectorStates = _getDOMSelectorStates(this.shadowRoot!);
+        if (this.#rendering) return;
 
         requestAnimationFrame(() => {
-          this.shadowRoot!.replaceChildren(
+          this.#rendering = true;
+
+          const root = this.attachShadow({ mode: "open" });
+
+          root.adoptedStyleSheets = stylesheet;
+
+          root.replaceChildren(
             ..._domTransform(render(this.#attributeObject), {
               event: { signal: this.#controller.signal },
             }),
           );
-          this.shadowRoot!.appendChild(this.shadowRoot!.cloneNode(true));
 
-          _applyDOMSelectorStates(this.shadowRoot!, selectorStates);
+          root.appendChild(this.shadowRoot!.cloneNode(true));
+
+          _applyDOMSelectorStates(root, _getDOMSelectorStates(root));
+
+          this.#rendering = false;
         });
       }
     },
   );
 
-  const _ = { name };
+  const _ = { tagName };
   return (attributes) => (
-    <_.name {...attributes}>
+    <_.tagName {...attributes}>
       <template shadowrootmode="open">{render(attributes)}</template>
-    </_.name>
+    </_.tagName>
   );
 };
 
