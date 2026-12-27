@@ -4,6 +4,7 @@
 
 import type { XOJSX } from "@cutout/kernel/jsx";
 import {
+  tokenizeValue,
   XO_ARRAY_TOKEN,
   XO_ATTRIBUTE_TOKEN,
   XO_BOOLEAN_TOKEN,
@@ -19,9 +20,21 @@ import {
   XO_SYMBOL_TOKEN,
   XO_UNDEFINED_TOKEN,
 } from "@cutout/kernel/jsx/token";
-import type { XOJSXTransform } from "@cutout/kernel/jsx/transform";
+import type { XOSelector } from "@cutout/kernel/selector";
 
 import type { Element, Options } from "./types.ts";
+
+type RenderState = [
+  pointers: [element?: HTMLElement, attribute?: string],
+  root: ShadowRoot,
+  stack: HTMLElement[],
+];
+
+type InteractionState = [
+  focus: boolean,
+  popover: boolean,
+  scroll?: [left: number, top: number],
+];
 
 export const create = (
   render: (attributes: Record<string, unknown>) => XOJSX,
@@ -48,7 +61,7 @@ export const create = (
 
         // TODO (#109): subscribe to document selector
         for (const { channel } of documents) {
-          channel.addEventListener("message", () => this.#render(), {
+          channel.addEventListener("message", this.#render, {
             signal: this.#controller.signal,
           });
         }
@@ -81,15 +94,46 @@ export const create = (
 
           root.adoptedStyleSheets = stylesheet;
 
-          root.replaceChildren(
-            ..._domTransform(render(this.#attributeObject), {
-              event: { signal: this.#controller.signal },
-            }),
-          );
+          const state: RenderState = [[], root, []];
 
-          root.appendChild(this.shadowRoot!.cloneNode(true));
+          for (const [type, value] of render(this.#attributeObject)[1]()) {
+            switch (type) {
+              case XO_ELEMENT_OPEN_TOKEN:
+                _openElement(state, value);
+                break;
+              case XO_ELEMENT_CLOSE_TOKEN:
+                _closeElement(state);
+                break;
+              case XO_ATTRIBUTE_TOKEN:
+                _targetAttribute(state, value);
+                break;
+              case XO_NUMBER_TOKEN:
+              case XO_STRING_TOKEN:
+              case XO_BOOLEAN_TOKEN:
+                _handlePrimitive(state, value);
+                break;
+              case XO_OBJECT_TOKEN:
+              case XO_ARRAY_TOKEN:
+                _handleObject(state, value);
+                break;
+              case XO_FUNCTION_TOKEN:
+                _addEventListener(
+                  state,
+                  (event: Event) => (value as EventListener)(event),
+                  { signal: this.#controller.signal },
+                );
+                break;
+              case XO_SYMBOL_TOKEN:
+              case XO_NULL_TOKEN:
+              case XO_UNDEFINED_TOKEN:
+              default:
+                break;
+            }
+          }
 
-          _applyDOMSelectorStates(root, _getDOMSelectorStates(root));
+          root.appendChild(root.cloneNode(true));
+
+          _applyInteractionStates(root, _getInteractionStates(root));
 
           this.#rendering = false;
         });
@@ -105,200 +149,48 @@ export const create = (
   );
 };
 
-// TODO: convert to XOSelector => [type, data][]
-type DOMSelectorStates = Record<
-  string,
-  {
-    focus: boolean;
-    scroll?: { left: number; top: number };
-    popover: boolean;
-  }
->;
+// Cognitive convenience methods: rendering
 
-function _getDOMSelectorStates(root: ShadowRoot): DOMSelectorStates {
-  const selectorStates: DOMSelectorStates = {};
-  const elementStack: [element: HTMLElement, index: number][] = [];
+const ELEMENT_POINTER = 0, ATTRIBUTE_POINTER = 1;
 
-  for (let i = 0; i < root.childNodes.length; i++) {
-    elementStack.push([root.childNodes[i] as HTMLElement, i]);
-  }
-
-  const selectorStack = [];
-  while (elementStack.length) {
-    const [currentElement, currentIndex] = elementStack.pop()!;
-
-    selectorStack.push(_getBestSelector(currentElement, currentIndex));
-
-    if (currentElement.childNodes.length) {
-      for (let i = 0; i < currentElement.childNodes.length; i++) {
-        elementStack.push([currentElement.childNodes[i] as HTMLElement, i]);
-      }
-
-      continue;
-    }
-
-    let hasState = false;
-    const states = {
-      focus: false,
-      popover: false,
-      scroll: { top: 0, left: 0 },
-    };
-
-    if (document.activeElement === currentElement) {
-      hasState = true;
-      states.focus = true;
-    }
-
-    if (currentElement?.matches(":popover-open")) {
-      hasState = true;
-      states.popover = true;
-    }
-
-    if (currentElement.scrollTop || currentElement.scrollLeft) {
-      hasState = true;
-      states.scroll = {
-        top: currentElement.scrollTop,
-        left: currentElement.scrollLeft,
-      };
-    }
-
-    if (hasState) {
-      selectorStates[selectorStack.join(" > ")] = states;
-    }
-
-    selectorStack.pop();
-  }
-
-  return selectorStates;
-}
-
-const _applyDOMSelectorStates = (
-  root: ShadowRoot,
-  selectorStates: DOMSelectorStates,
-) => {
-  for (const selector in selectorStates) {
-    const { focus, scroll, popover } = selectorStates[selector];
-
-    const element = root.querySelector(selector) as HTMLElement;
-
-    if (!element) continue;
-    if (focus) element.focus();
-    if (scroll) element.scrollBy(scroll);
-    if (popover) element.showPopover();
-  }
-};
-
-// TODO: return XOSelector
-const _getBestSelector = (element: HTMLElement, index?: number) => {
-  const tag = element.tagName, id = element.id;
-
-  if (id) return `${tag}#${id}`;
-
-  const key = element.getAttribute("key");
-
-  if (key) return `${tag}[key=${key}]`;
-  if (index) return `${tag}:nth-of-type(${index})`;
-
-  return tag;
-};
-
-// TODO: inline to class?
-const _domTransform: XOJSXTransform<HTMLCollection, {
-  event?: AddEventListenerOptions;
-}> = (
-  [, generator],
-  options,
-): HTMLCollection => {
-  const state: _FormatState = {
-    root: globalThis.document.createDocumentFragment(),
-    stack: [],
-    pointers: {},
-  };
-
-  for (const [type, value] of generator()) {
-    switch (type) {
-      case XO_ELEMENT_OPEN_TOKEN:
-        _openElement(state, value);
-        break;
-      case XO_ELEMENT_CLOSE_TOKEN:
-        _closeElement(state);
-        break;
-      case XO_ATTRIBUTE_TOKEN:
-        _targetAttribute(state, value);
-        break;
-      case XO_NUMBER_TOKEN:
-      case XO_STRING_TOKEN:
-      case XO_BOOLEAN_TOKEN:
-        _handlePrimitive(state, value);
-        break;
-      case XO_OBJECT_TOKEN:
-      case XO_ARRAY_TOKEN:
-        _handleObject(state, value);
-        break;
-      case XO_FUNCTION_TOKEN:
-        _addEventListener(
-          state,
-          (event: Event) => (value as EventListener)(event),
-          options?.event,
-        );
-        break;
-      case XO_SYMBOL_TOKEN:
-      case XO_NULL_TOKEN:
-      case XO_UNDEFINED_TOKEN:
-      default:
-        break;
-    }
-  }
-
-  return state.root.children;
-};
-
-type _FormatState = {
-  root: DocumentFragment;
-  stack: HTMLElement[];
-  pointers: {
-    element?: HTMLElement;
-    attribute?: string;
-  };
-};
-
-// Cognitive convenience methods
 function _openElement(
-  state: _FormatState,
+  [pointers, root, stack]: RenderState,
   value: string,
 ) {
   if (value === XO_FRAGMENT_LABEL) return;
 
-  const previous = state.pointers.element ?? state.root;
+  const previous = pointers[ELEMENT_POINTER] ?? root;
 
-  state.pointers.element = globalThis.document.createElement(value);
+  pointers[ELEMENT_POINTER] = globalThis.document.createElement(value);
 
-  state.stack.push(state.pointers.element);
-  previous.appendChild(state.pointers.element);
+  stack.push(pointers[ELEMENT_POINTER]);
+  previous.appendChild(pointers[ELEMENT_POINTER]);
 }
 
 function _closeElement(
-  state: _FormatState,
+  [pointers, , stack]: RenderState,
 ) {
-  state.stack.pop();
-  state.pointers.element = state.stack.at(-1);
+  stack.pop();
+  pointers[ELEMENT_POINTER] = stack.at(-1);
 }
 
-function _targetAttribute(state: _FormatState, value: string) {
+function _targetAttribute([pointers]: RenderState, value: string) {
   if (value === XO_CHILDREN_LABEL) {
-    return state.pointers.attribute = undefined;
+    return pointers[ATTRIBUTE_POINTER] = undefined;
   }
 
-  state.pointers.attribute = value;
+  pointers[ATTRIBUTE_POINTER] = value;
 }
 
 function _handlePrimitive(
-  state: _FormatState,
+  state: RenderState,
   value: string | number | boolean,
 ) {
-  if (state.pointers.attribute) {
-    return state.pointers.element?.setAttribute(
-      state.pointers.attribute,
+  const [pointers] = state;
+
+  if (pointers[ATTRIBUTE_POINTER]) {
+    return pointers[ELEMENT_POINTER]?.setAttribute(
+      pointers[ATTRIBUTE_POINTER],
       typeof value === "boolean" && value ? "" : String(value),
     );
   }
@@ -306,17 +198,19 @@ function _handlePrimitive(
   _appendTextNode(state, value);
 }
 
-function _handleObject(state: _FormatState, value: object) {
-  if (!state.pointers.element) return;
+function _handleObject(state: RenderState, value: object) {
+  const [pointers] = state;
+
+  if (!pointers[ELEMENT_POINTER]) return;
 
   // "style", "dataset" and "classlist" are
   // the only (?) valid HTML object properties that are not
   // implicitly representable by JSX.
-  switch (state.pointers.attribute) {
+  switch (pointers[ATTRIBUTE_POINTER]) {
     case "style": {
       const style = value as CSSStyleDeclaration;
       for (let i = 0; i < style.length; i++) {
-        state.pointers.element.style.setProperty(
+        pointers[ELEMENT_POINTER].style.setProperty(
           style[i],
           style.getPropertyValue(style[i]),
           style.getPropertyPriority(style[i]),
@@ -326,13 +220,13 @@ function _handleObject(state: _FormatState, value: object) {
     }
     case "dataset": {
       for (const key in value) {
-        state.pointers.element.dataset[key] = (value as DOMStringMap)[key];
+        pointers[ELEMENT_POINTER].dataset[key] = (value as DOMStringMap)[key];
       }
       return;
     }
     case "classlist": {
       (value as DOMTokenList).forEach((token) => {
-        state.pointers.element?.classList.add(token);
+        pointers[ELEMENT_POINTER]?.classList.add(token);
       });
       return;
     }
@@ -341,10 +235,10 @@ function _handleObject(state: _FormatState, value: object) {
   }
 }
 
-function _appendTextNode(state: _FormatState, value: unknown) {
-  if (!state.pointers.element) return;
+function _appendTextNode([[element]]: RenderState, value: unknown) {
+  if (!element) return;
 
-  state.pointers.element.appendChild(
+  element.appendChild(
     globalThis.document.createTextNode(
       typeof value === "object" ? JSON.stringify(value) : String(value),
     ),
@@ -352,15 +246,94 @@ function _appendTextNode(state: _FormatState, value: unknown) {
 }
 
 function _addEventListener(
-  state: _FormatState,
+  [[element, attribute]]: RenderState,
   value: EventListener,
-  options?: EventListenerOptions,
+  options?: AddEventListenerOptions,
 ) {
-  if (!state.pointers.element || !state.pointers.attribute) return;
+  if (!element || !attribute) return;
 
-  state.pointers.element.addEventListener(
-    state.pointers.attribute.replace(/^on/, ""),
-    value,
-    options,
-  );
+  element.addEventListener(attribute.replace(/^on/, ""), value, options);
 }
+
+// Cognitive convenience methods: Interaction States
+
+function _getInteractionStates(
+  root: ShadowRoot,
+): [string, InteractionState][] {
+  const selectorStates: [string, InteractionState][] = [];
+  const elementStack: [element: HTMLElement, index: number][] = [];
+
+  for (let n = 0; n < root.childNodes.length; n++) {
+    elementStack.push([root.childNodes[n] as HTMLElement, n]);
+  }
+
+  const selectorStack = [];
+  while (elementStack.length) {
+    const [currentElement] = elementStack.pop()!;
+
+    selectorStack.push(_getBestSelector(currentElement));
+
+    if (currentElement.childNodes.length) {
+      for (let n = 0; n < currentElement.childNodes.length; n++) {
+        elementStack.push([currentElement.childNodes[n] as HTMLElement, n]);
+      }
+
+      continue;
+    }
+
+    const state: InteractionState = [
+      document.activeElement === currentElement,
+      currentElement?.matches(":popover-open"),
+      [currentElement.scrollTop, currentElement.scrollLeft],
+    ];
+
+    if (
+      state.some((value) =>
+        Array.isArray(value) ? value.some((coord) => coord) : value
+      )
+    ) {
+      selectorStates.push([selectorStack.join(" > "), state]);
+    }
+
+    selectorStack.pop();
+  }
+
+  return selectorStates;
+}
+
+const _applyInteractionStates = (
+  root: ShadowRoot,
+  selectorStates: [string, InteractionState][],
+) => {
+  for (const [selector, [focus, popover, [left, top] = []]] of selectorStates) {
+    const element = root.querySelector(selector) as HTMLElement;
+
+    if (!element) continue;
+    if (focus) element.focus();
+    if (left || top) element.scrollBy({ left, top });
+    if (popover) element.showPopover();
+    else element.hidePopover();
+  }
+};
+
+const _getBestSelector = (element: HTMLElement): XOSelector => {
+  const { id, tagName } = element,
+    keyValue = element.getAttribute("key"),
+    attribute = id || keyValue;
+
+  return Object.assign([
+    [XO_ELEMENT_OPEN_TOKEN, tagName],
+    attribute
+      ? [[
+        [XO_ATTRIBUTE_TOKEN, attribute === id ? "id" : "key"],
+        tokenizeValue(attribute),
+      ]]
+      : undefined,
+  ], {
+    toString() {
+      return tagName + attribute
+        ? attribute === id ? `#${id}` : `["key"=${keyValue}]`
+        : undefined;
+    },
+  }) as XOSelector;
+};

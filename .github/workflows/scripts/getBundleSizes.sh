@@ -14,7 +14,7 @@ entrypoints=(
   selector/module.ts
   document/module.ts
   document/store/module.ts
-  core.module.ts
+  module.ts
 )
 
 for m in "${entrypoints[@]}"; do
